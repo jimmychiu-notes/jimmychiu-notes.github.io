@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working Notes | Jimmy Chiu</title>
+<meta name="description" content="Seven working notes on teams, resources and information, written from experience in material development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a lab notebook. Narrow reading column, a sticky index in the margin, mono labels for the notebook apparatus. */
+:root{
+  --paper:#f3f5f4;
+  --ink:#16201f;
+  --muted:#5b6866;
+  --rule:#d3dbd9;
+  --accent:#0d5c63;
+  --wash:#e4eeed;
+  --display:"Instrument Serif","Times New Roman",serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#101615;--ink:#e4ecea;--muted:#9aaba8;--rule:#2a3836;--accent:#6fc3c9;--wash:#18221f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#101615;--ink:#e4ecea;--muted:#9aaba8;--rule:#2a3836;--accent:#6fc3c9;--wash:#18221f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+.shell{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px}
+.rail{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:36px 0 32px}
+.mark{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.rail h2{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;margin:0 0 24px}
+.rail h3{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:22px 0 8px}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li{margin:0}
+.rail a{display:grid;grid-template-columns:26px 1fr;gap:4px;padding:5px 0;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.35;border-top:1px solid transparent}
+.rail a span.n{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px}
+.rail a:hover,.rail a[aria-current="true"]{color:var(--accent)}
+.rail a[aria-current="true"] span.n{color:var(--accent)}
+
+main{padding:36px 0 80px;min-width:0}
+.hero{padding:28px 0 40px;border-bottom:1px solid var(--rule)}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,8vw,84px);line-height:.98;letter-spacing:-.01em;margin:0 0 20px;text-wrap:balance}
+.hero h1 em{color:var(--accent)}
+.lede{font-size:20px;color:var(--muted);max-width:34em;margin:0 0 28px}
+.about{border-left:3px solid var(--accent);background:var(--wash);padding:20px 24px;max-width:38em}
+.about p{margin:0 0 14px}
+.about p:last-child{margin:0}
+.lab{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+
+.toc{padding:36px 0;border-bottom:1px solid var(--rule)}
+.toc h2{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.toc h3{font-family:var(--display);font-weight:400;font-size:28px;margin:26px 0 6px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:10px 0;border-top:1px solid var(--rule)}
+.toc li .n{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:5px}
+.toc li a{font-weight:600;text-decoration:none;color:var(--ink)}
+.toc li a:hover{color:var(--accent);text-decoration:underline}
+.toc li p{margin:2px 0 0;color:var(--muted);font-size:16px;line-height:1.5}
+
+article{padding:56px 0 8px;border-bottom:1px solid var(--rule)}
+article:last-of-type{border-bottom:0}
+.art-head{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:baseline;margin-bottom:22px}
+.art-head .no{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.06em}
+.art-head h2{grid-column:1/-1;font-family:var(--display);font-weight:400;font-size:clamp(32px,5vw,46px);line-height:1.08;margin:0;text-wrap:balance}
+.group{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.thesis{font-size:19.5px;margin:0 0 26px;padding:0 0 0 18px;border-left:3px solid var(--accent);max-width:36em}
+.thesis .lab{display:block;color:var(--accent);margin-bottom:4px}
+article ul{margin:0 0 22px;padding:0;list-style:none;max-width:38em}
+article ul li{position:relative;padding:14px 0 14px 28px;border-top:1px solid var(--rule)}
+article ul li:last-child{border-bottom:1px solid var(--rule)}
+article ul li::before{content:"";position:absolute;left:4px;top:26px;width:9px;height:9px;border:2px solid var(--accent);border-radius:50%}
+article ul li b{font-weight:600}
+.sub{font-weight:400;margin:26px 0 8px;max-width:38em}
+.sub b{font-weight:600}
+.disc{font-style:italic;color:var(--muted);font-size:16px;max-width:38em;margin:0 0 22px}
+.note{max-width:38em;background:var(--wash);padding:16px 20px;margin:0 0 40px;font-size:17px}
+.note .lab{color:var(--accent)}
+
+footer{padding:32px 0 60px;border-top:1px solid var(--rule);color:var(--muted);font-size:15px}
+footer p{margin:0 0 8px;max-width:40em}
+.contact{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin:0 0 28px;font-size:18px}
+.contact .lab{color:var(--accent)}
+.contact[hidden]{display:none}
+.to-top{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+.fig{max-width:38em;margin:0 0 30px;padding:18px 0 10px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig figcaption{font-size:15px;font-style:italic;color:var(--muted);margin-top:8px}
+.fig text{font-family:var(--mono);fill:var(--ink)}
+.fig .f-lab{font-size:12.5px;letter-spacing:.08em;font-weight:500}
+.fig .f-sm{font-size:11.5px;fill:var(--muted)}
+.fig .f-it{font-family:var(--body);font-style:italic;font-size:14px}
+.fig .f-acc-t{fill:var(--accent)}
+.fig .f-acc{fill:none;stroke:var(--accent);stroke-width:2.5}
+.fig .f-thick{stroke-width:5}
+.fig .f-acc-fill{fill:var(--accent)}
+.fig .f-ink-fill{fill:var(--ink)}
+.fig .f-ink{fill:none;stroke:var(--ink);stroke-width:1.5}
+.fig .f-rule{fill:none;stroke:var(--rule);stroke-width:1;stroke-dasharray:3 4}
+.fig .f-wash{fill:var(--wash);stroke:var(--rule)}
+.fig .f-box{fill:none;stroke:var(--ink);stroke-width:1.2}
+.fig .f-work{fill:var(--accent)}
+.fig .f-wait{fill:url(#hatch5);stroke:var(--muted);stroke-width:.8}
+.fig .f-hatch{stroke:var(--muted);stroke-width:1.4}
+.fig .f-dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+
+@media (min-width:1500px){
+  .shell{max-width:1640px;grid-template-columns:220px minmax(0,1fr);gap:48px}
+  article{display:grid;grid-template-columns:minmax(0,34em) minmax(0,1fr);column-gap:48px;align-items:start}
+  article>*{grid-column:1}
+  article>.fig{grid-column:2;grid-row:1 / span 20;position:sticky;top:28px;margin:6px 0 40px;align-self:start}
+}
+.fig .f-body{font-size:12.5px;fill:var(--ink)}
+.fig .f-paper-t{fill:var(--paper)}
+.fig .f-mut-fill{fill:var(--muted)}
+.fig .f-dashed{stroke-dasharray:5 4}
+.fig .f-faint{stroke:var(--muted)}
+.fig .f-thin{stroke-width:1;stroke:var(--muted)}
+.fig .f-node0{fill:var(--accent)}
+.fig .f-node1{fill:var(--wash);stroke:var(--accent);stroke-width:2}
+.fig .f-node2{fill:var(--paper);stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 3}
+.fig .f-rootbox{fill:var(--accent)}
+.fig .f-venn{fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:1.5}
+.fig .f-cell{fill:var(--paper);stroke:var(--rule);stroke-width:1.2}
+.fig .f-net0{stroke:var(--rule);stroke-width:1}
+.fig .f-net1{stroke:var(--accent);stroke-width:2.2}
+.fig .f-net2{stroke:var(--accent);stroke-width:1.4}
+.fig .f-net3{stroke:var(--accent);stroke-width:1;stroke-dasharray:4 3}
+.fig .f-you{stroke:var(--paper);stroke-width:3}
+.fig .f-gate{stroke:var(--ink);stroke-width:3}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+  .rail{display:none}
+  body{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav class="rail" aria-label="Contents">
+  <p class="mark"><a href="index.html" style="text-decoration:none;color:inherit">&larr; <span data-site="name">Jimmy Chiu</span></a></p>
+  <h2>Working Notes</h2>
+  <h3>Teams and resources</h3>
+  <ol>
+    <li><a href="#a1"><span class="n">01</span><span>Let resources flow</span></a></li>
+    <li><a href="#a2"><span class="n">02</span><span>Maximize throughput with minimal resources</span></a></li>
+    <li><a href="#a3"><span class="n">03</span><span>The team flywheel</span></a></li>
+  </ol>
+  <h3>Working with AI</h3>
+  <ol>
+    <li><a href="#a4"><span class="n">04</span><span>An AI/ML workflow for new-material development</span></a></li>
+    <li><a href="#a5"><span class="n">05</span><span>Break through the physical barrier</span></a></li>
+  </ol>
+  <h3>Looking outward</h3>
+  <ol>
+    <li><a href="#a6"><span class="n">06</span><span>Finding real customers</span></a></li>
+    <li><a href="#a7"><span class="n">07</span><span>Public information</span></a></li>
+  </ol>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <p class="mark"><a href="index.html" style="text-decoration:none;color:inherit">&larr; <span data-site="name">Jimmy Chiu</span></a> &middot; Working notes</p>
+    <h1>Seven notes on <em>resources</em>, information and getting work to move.</h1>
+    <p class="lede" data-site="tagline">Written from experience in material development, and meant for anyone building something with other people. I kept each note short on purpose, so there is more behind every point than what is written here. I wrote them to exchange ideas, so if any of this resonates, or you would like to go deeper on a topic, I would be glad to hear from you.</p>
+    <p class="contact" id="contact" hidden><span class="lab">Get in touch</span><span id="contact-lines"></span></p>
+    <div class="about">
+      <p><span class="lab">About this writing.</span> These notes come from what I have learned working across teams, roles, and stages, both from doing the work and from watching others do it well. Some ideas I have tested myself, including in my side projects; others I trust because I have seen them hold up in other people&rsquo;s hands. They are general principles, not a record of any one company or project. Where common practice and my experience differ, I write down what has worked better. I hold these views with conviction, and revise them when the evidence changes.</p>
+      <p><span class="lab">A common thread.</span> Two things keep coming back across these notes: resources and information. On resources, the question is: for each party involved, what are they putting in (time, people, equipment, money, trust, recognition), what risk are they taking, and what do they get back? On information, the question is: who knows what (and who is the source of truth), who needs to know, and who is deciding with a clear picture? When the resource balance makes sense to everyone and the right information reaches the right people, work tends to move on its own. When something is stuck, these are often the first places I look.</p>
+    </div>
+  </header>
+
+  <section class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">Contents</h2>
+    <h3>Teams and resources</h3>
+    <ol>
+      <li><span class="n">01</span><div><a href="#a1">Let resources flow: share yours first</a><p>Sharing what we have before asking for what we need can move a whole company further than any one person could alone.</p></div></li>
+      <li><span class="n">02</span><div><a href="#a2">Maximize throughput with minimal resources</a><p>When resources look short, the first question is whether the gap is in the resources or in how we understand the problem.</p></div></li>
+      <li><span class="n">03</span><div><a href="#a3">The team flywheel (engage, enable, empower, recognize)</a><p>Four steps that turn different people into a team that keeps itself moving and leaves the leader free to focus on strategy.</p></div></li>
+    </ol>
+    <h3>Working with AI</h3>
+    <ol>
+      <li><span class="n">04</span><div><a href="#a4">Building an AI/ML workflow into existing new-material development</a><p>A trusted model takes time and a core team, so it helps to run it like a project and start from the data we already have.</p></div></li>
+      <li><span class="n">05</span><div><a href="#a5">Break through the physical barrier quickly in the AI era</a><p>Simulated data is faster than ever, so the pace is set by waiting time in the physical world, and most speed comes from removing waits.</p></div></li>
+    </ol>
+    <h3>Looking outward</h3>
+    <ol>
+      <li><span class="n">06</span><div><a href="#a6">Finding real customers for a new material and technology</a><p>How to tell real demand from polite interest, and how de-risking helps a customer move from sampling to adoption.</p></div></li>
+      <li><span class="n">07</span><div><a href="#a7">Public information is a competitive edge</a><p>Where to look, how it keeps us current on the market and competitors, and what to consider before releasing anything ourselves.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- Article 1 -->
+  <article id="a1">
+    <div class="art-head"><span class="no">NOTE 01</span><span class="group">Teams and resources</span>
+      <h2>Let resources flow: share yours first</h2></div>
+    <p class="thesis"><span class="lab">Thesis</span>Everyone can contribute far beyond their own role to help the company, provided resources keep flowing. Sharing works like a chain reaction, and everyone can be the starting point. Once resources start flowing, the whole company moves further than any one person could alone. Inside a company everything is in motion, and resources never stop flowing. Most of the time we go with the current, but we should know when to take hold of it and guide it.</p>
+    <figure class="fig"><svg viewBox="0 4 640 476" role="img" aria-labelledby="f1t"><title id="f1t">A network of teams around you. Sharing starts with you, passes to the teams you work with, and keeps spreading outward through the network, while decisions stay aligned with the levels above and below.</title><defs><marker id="mk1i" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="f-ink-fill" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="f-box" x="150" y="12" width="340" height="34"/><text class="f-lab" x="320.0" y="34.0" text-anchor="middle">LEVELS ABOVE</text><rect class="f-box" x="150" y="402" width="340" height="34"/><text class="f-lab" x="320.0" y="424.0" text-anchor="middle">LEVELS BELOW</text><line class="f-net0" x1="228" y1="162" x2="232" y2="292"/><line class="f-net0" x1="408" y1="150" x2="442" y2="252"/><line class="f-net0" x1="130" y1="112" x2="105" y2="222"/><line class="f-net0" x1="150" y1="336" x2="262" y2="356"/><line class="f-net0" x1="492" y1="92" x2="560" y2="192"/><line class="f-net0" x1="228" y1="162" x2="232" y2="82"/><line class="f-net0" x1="380" y1="318" x2="452" y2="368"/><line class="f-net3" x1="130" y1="112" x2="232" y2="82"/><line class="f-net3" x1="130" y1="112" x2="42" y2="150"/><line class="f-net3" x1="105" y1="222" x2="42" y2="150"/><line class="f-net3" x1="150" y1="336" x2="52" y2="336"/><line class="f-net3" x1="560" y1="192" x2="612" y2="268"/><line class="f-net3" x1="530" y1="318" x2="612" y2="268"/><line class="f-net3" x1="530" y1="318" x2="452" y2="368"/><line class="f-net3" x1="492" y1="92" x2="612" y2="118"/><line class="f-net3" x1="560" y1="192" x2="612" y2="118"/><line class="f-net3" x1="262" y1="356" x2="452" y2="368"/><line class="f-net2" x1="228" y1="162" x2="130" y2="112"/><line class="f-net2" x1="228" y1="162" x2="105" y2="222"/><line class="f-net2" x1="232" y1="292" x2="105" y2="222"/><line class="f-net2" x1="232" y1="292" x2="150" y2="336"/><line class="f-net2" x1="232" y1="292" x2="262" y2="356"/><line class="f-net2" x1="408" y1="150" x2="492" y2="92"/><line class="f-net2" x1="442" y1="252" x2="560" y2="192"/><line class="f-net2" x1="442" y1="252" x2="530" y2="318"/><line class="f-net2" x1="380" y1="318" x2="530" y2="318"/><line class="f-net2" x1="408" y1="150" x2="560" y2="192"/><line class="f-net1" x1="320" y1="222" x2="228" y2="162"/><line class="f-net1" x1="320" y1="222" x2="408" y2="150"/><line class="f-net1" x1="320" y1="222" x2="442" y2="252"/><line class="f-net1" x1="320" y1="222" x2="380" y2="318"/><line class="f-net1" x1="320" y1="222" x2="232" y2="292"/><circle class="f-node2" cx="232" cy="82" r="9"/><circle class="f-node2" cx="42" cy="150" r="9"/><circle class="f-node2" cx="52" cy="336" r="9"/><circle class="f-node2" cx="612" cy="268" r="9"/><circle class="f-node2" cx="452" cy="368" r="9"/><circle class="f-node2" cx="612" cy="118" r="9"/><circle class="f-node1" cx="130" cy="112" r="11"/><circle class="f-node1" cx="105" cy="222" r="11"/><circle class="f-node1" cx="492" cy="92" r="11"/><circle class="f-node1" cx="560" cy="192" r="11"/><circle class="f-node1" cx="530" cy="318" r="11"/><circle class="f-node1" cx="150" cy="336" r="11"/><circle class="f-node1" cx="262" cy="356" r="11"/><circle class="f-node0" cx="228" cy="162" r="12"/><circle class="f-node0" cx="408" cy="150" r="12"/><circle class="f-node0" cx="442" cy="252" r="12"/><circle class="f-node0" cx="380" cy="318" r="12"/><circle class="f-node0" cx="232" cy="292" r="12"/><circle class="f-node0 f-you" cx="320" cy="222" r="31"/><text class="f-lab f-paper-t" x="320.0" y="226.0" text-anchor="middle">YOU</text><path class="f-ink" d="M320,187 L320,50" marker-start="url(#mk1i)" marker-end="url(#mk1i)"/><path class="f-ink" d="M320,257 L320,398" marker-start="url(#mk1i)" marker-end="url(#mk1i)"/><text class="f-sm" x="328.0" y="72.0" text-anchor="start">align up</text><text class="f-sm" x="328.0" y="388.0" text-anchor="start">align down</text><circle class="f-node0" cx="12" cy="462" r="6"/><text class="f-sm" x="24.0" y="466.0" text-anchor="start">you share first</text><circle class="f-node1" cx="148" cy="462" r="6"/><text class="f-sm" x="160.0" y="466.0" text-anchor="start">it passes on</text><circle class="f-node2" cx="268" cy="462" r="6"/><text class="f-sm" x="280.0" y="466.0" text-anchor="start">and keeps going</text><text class="f-sm f-it" x="630.0" y="466.0" text-anchor="end">Anyone can start the chain.</text></svg><figcaption>Share first, and let it spread through the network</figcaption></figure>
+    <ul>
+      <li><b>No company/team has unlimited resources.</b> Many technical teams are set up around a distinct strength that other teams do not share, so each team has some resources that other teams don&rsquo;t. This includes technical capability, equipment, talent, regional customer knowledge, and more. The same goes for every individual on the team.</li>
+      <li><b>Resources flow with information.</b> Build internal yellow pages, which are as important as our external network. It is the directory of how resources flow and how problems get resolved. It lists peer tech groups, upstream and downstream teams, Finance, logistics, EH&amp;S, product stewardship, building operations, manufacturing, shared services, and more. Keep it current, because in a company everything is in motion.</li>
+      <li><b>Follow human nature and desire; don&rsquo;t fight them.</b> Talk to stakeholders, watch their expressions, and listen more to understand the motivation behind their view about their positions or certain topics. Ask why and why and why. This shows us the best way to work with each stakeholder. Some people care about promotion: they will work hard with us, but they need visibility. Others value a steady routine and a predictable workload; with them, work at a comfortable pace. There are more types, and none is right or wrong, but showing respect almost always helps.</li>
+      <li><b>Someone has to start the sharing chain, and it can be anyone.</b> Sharing resources is not about being generous; it makes the whole company or business unit stronger. So we need to know what others need, and figure out what and how we can share. The resource can be as small as some time to help someone find the right contact in another department. But sharing is not an exchange, so don&rsquo;t expect payback. That expectation can harm the initiative. Exchange is not something to collect; it happens when we guide the flow well.</li>
+      <li><b>Credit is more than bonuses.</b> &ldquo;Credit&rdquo; means different things to different people. To ambitious people, it means a bonus or promotion; to stable people, it means lower risk of being fired or simply more monetized rewards. But at its core, credit is still a resource. However, credit should not be given out randomly or based on favoritism rather than contribution; when it is, no one values it and it will harm the company in a longer term. Our yellow pages help us give credit to the right person at the right moment.</li>
+      <li><b>Make our moves visible.</b> Guiding the flow only works if others can see what we are doing. Put the plan, the trade-offs, and who gets credit for what on the table, so our actions can be checked and challenged. It is a strategy when it is written down, and a conspiracy when it lives only in one person&rsquo;s head.</li>
+      <li><b>Align up and down.</b> Flow is not only lateral; it also moves vertically through layers of management. Make sure the levels above and below us are aligned when our decisions affect them. Otherwise, we create more friction than expected.</li>
+    </ul>
+    <p class="note"><span class="lab">Note:</span> I know this may sound too idealistic and too easy, but it plays out differently at different levels of an organization. More importantly, it also takes time to build trust and connections. What we guide is the flow of resources, not people: stakeholders have to buy in, and the goal is what is good for the company.</p>
+  </article>
+
+  <!-- Article 2 -->
+  <article id="a2">
+    <div class="art-head"><span class="no">NOTE 02</span><span class="group">Teams and resources</span>
+      <h2>Maximize throughput with minimal resources and thinking outside the box</h2></div>
+    <p class="thesis"><span class="lab">Thesis</span>Resources exist to help us execute projects and deliver results, but sometimes we still do not have enough. Other people may help, as discussed above, but thinking outside the box and breaking the status quo have often helped me more. When resources seem insufficient, first ask whether the gap is in resources or in our understanding of the problem.</p>
+    <figure class="fig"><svg viewBox="0 10 640 330" role="img" aria-labelledby="f2t"><title id="f2t">Follow the why-chain from the symptom on the surface down to the root cause. From there, check a better tool, process, automation, schedule or leverage before asking for more resources.</title><defs><marker id="mk2" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="f-acc-fill" d="M0,0 L10,5 L0,10 z"/></marker><marker id="mk2i" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="f-ink-fill" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="f-box" x="20" y="24" width="190" height="40"/><text class="f-lab" x="115" y="49" text-anchor="middle">SYMPTOM</text><line class="f-dash" x1="0" y1="84" x2="236" y2="84"/><text class="f-sm" x="0" y="100" text-anchor="start">surface</text><path class="f-ink" d="M115,68 L115,114" marker-end="url(#mk2i)"/><text class="f-sm" x="125" y="98" text-anchor="start">why?</text><path class="f-ink" d="M115,128 L115,174" marker-end="url(#mk2i)"/><text class="f-sm" x="125" y="158" text-anchor="start">why?</text><path class="f-ink" d="M115,188 L115,234" marker-end="url(#mk2i)"/><text class="f-sm" x="125" y="218" text-anchor="start">why?</text><circle class="f-node2" cx="115" cy="128" r="4"/><circle class="f-node2" cx="115" cy="188" r="4"/><rect class="f-rootbox" x="20" y="240" width="190" height="44"/><text class="f-lab f-paper-t" x="115" y="267" text-anchor="middle">ROOT CAUSE</text><text class="f-lab f-acc-t" x="300" y="34" text-anchor="start">TAKE STOCK FIRST</text><path class="f-acc" d="M212,262 C250,262 250,66 290,66"/><rect class="f-work" x="292" y="60" width="12" height="12"/><text class="f-body" x="316" y="70" text-anchor="start">a better tool (a cheap one first)</text><path class="f-acc" d="M212,262 C250,262 250,112 290,112"/><rect class="f-work" x="292" y="106" width="12" height="12"/><text class="f-body" x="316" y="116" text-anchor="start">a better process</text><path class="f-acc" d="M212,262 C250,262 250,158 290,158"/><rect class="f-work" x="292" y="152" width="12" height="12"/><text class="f-body" x="316" y="162" text-anchor="start">simple automation</text><path class="f-acc" d="M212,262 C250,262 250,204 290,204"/><rect class="f-work" x="292" y="198" width="12" height="12"/><text class="f-body" x="316" y="208" text-anchor="start">staggered schedules</text><path class="f-acc" d="M212,262 C250,262 250,250 290,250"/><rect class="f-work" x="292" y="244" width="12" height="12"/><text class="f-body" x="316" y="254" text-anchor="start">leverage: another team, a CRO</text><path class="f-ink f-dashed f-faint" d="M212,262 C250,262 250,296 290,296"/><rect class="f-wait" x="292" y="290" width="12" height="12"/><text class="f-sm" x="316" y="300" text-anchor="start">more resources?  (last)</text><text class="f-sm f-it" x="0" y="330" text-anchor="start">Ask why before asking for more.</text></svg><figcaption>Root cause before resources</figcaption></figure>
+    <ul>
+      <li><b>Go back to first principles.</b> We are all go-getters who want to solve problems head-on, but often what we see is only a symptom on the surface. It is more effective to follow the why-chain back to the root cause first.</li>
+      <li><b>Is it really a lack of resources?</b> Once we know the root cause, define the scope and take stock of what we already have. The challenge may be a better tool, which a cheap option can solve temporarily before we come back to upgrade it. It may just need a better process, so we should sit down with the team and walk through it. We may add simple automation to cover the hours when nobody is available. Or we might ask team members to stagger their schedules a bit to extend coverage.</li>
+      <li><b>Leverage with small resources.</b> Just like a small down payment gives us access to a whole house, a small input can give us access to much larger capability. The lender can be another team, and we repay them gradually with something else we can offer. Or it can be an outside partner like a CRO, so we get things done without adding headcount or buying equipment.</li>
+      <li><b>When a tool is not perfect, upgrade it!</b> SMEs can now upgrade tools by reasoning from first principles, with AI&rsquo;s help. A vendor&rsquo;s interface may not be perfect, but we can often add simple rules around it instead of paying the vendor to upgrade. For example, a physical quantity cannot jump instantly, so we can add our own sanity check on top of the vendor&rsquo;s software without modifying it, and keep every safety limit in place. (Please ask the vendor&rsquo;s sales team about this first; they are usually very willing to help.)</li>
+      <li><b>Don&rsquo;t be afraid to ask about how the rules were set.</b> Of course, rules are necessary to keep an organization running in order, but some were set with flaws or for conditions that no longer apply. This is not about getting around rules. Understand why a rule exists, then find another way to operate that still meets its intent, so we can get things done.</li>
+    </ul>
+    <p class="note"><span class="lab">Note:</span> Often we limit ourselves by what sits on the surface (a symptom, a rule, a tool). Before accepting a limit, ask why it is there.</p>
+  </article>
+
+  <!-- Article 3 -->
+  <article id="a3">
+    <div class="art-head"><span class="no">NOTE 03</span><span class="group">Teams and resources</span>
+      <h2>The team flywheel (engage, enable, empower, recognize)</h2></div>
+    <p class="thesis"><span class="lab">Thesis</span>People are different, but everyone wants to feel treated fairly and with respect. A team runs like a flywheel: each step makes the next one easier, and recognition feeds the whole thing back to the start. It is slow to push at first, and hard to stop once it turns. Once it turns on its own, the leader is free to focus on strategy.</p>
+    <figure class="fig"><svg viewBox="0 56 640 318" role="img" aria-labelledby="f3t">
+<title id="f3t">The team flywheel: engage, enable, empower and recognize form a loop; recognition feeds back into engagement, leaving the leader free to focus on strategy.</title>
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="f-acc-fill" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="ah3b" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path class="f-ink-fill" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<circle class="f-rule" cx="210" cy="190" r="82"/>
+<path class="f-acc" d="M221.7,78.6 A112,112 0 0 1 321.4,178.3" marker-end="url(#ah3)"/><text class="f-lab f-acc-t" x="313.2" y="82.8" text-anchor="start">01 ENGAGE</text><text class="f-sm" x="313.2" y="99.8" text-anchor="start">attention</text><path class="f-acc" d="M321.4,201.7 A112,112 0 0 1 221.7,301.4" marker-end="url(#ah3)"/><text class="f-lab f-acc-t" x="313.2" y="307.2" text-anchor="start">02 ENABLE</text><text class="f-sm" x="313.2" y="324.2" text-anchor="start">access</text><path class="f-acc" d="M198.3,301.4 A112,112 0 0 1 98.6,201.7" marker-end="url(#ah3)"/><text class="f-lab f-acc-t" x="106.8" y="307.2" text-anchor="end">03 EMPOWER</text><text class="f-sm" x="106.8" y="324.2" text-anchor="end">authority</text><path class="f-acc f-thick" d="M98.6,178.3 A112,112 0 0 1 198.3,78.6" marker-end="url(#ah3)"/><text class="f-lab f-acc-t" x="106.8" y="82.8" text-anchor="end">04 RECOGNIZE</text><text class="f-sm" x="106.8" y="99.8" text-anchor="end">credit</text>
+<circle class="f-wash" cx="210" cy="190" r="38"/>
+<text class="f-lab" x="210" y="194" text-anchor="middle">LEADER</text>
+<path class="f-ink" d="M250,190 L470,190" marker-end="url(#ah3b)"/>
+<text class="f-sm" x="404" y="180" text-anchor="middle">once it turns</text>
+<rect class="f-box" x="482" y="168" width="130" height="44"/>
+<text class="f-lab" x="547" y="194" text-anchor="middle">STRATEGY</text>
+<text class="f-sm f-it" x="210" y="362" text-anchor="middle">Slow to push at first, hard to stop once it turns.</text>
+</svg><figcaption>The flywheel, and what each step gives</figcaption></figure>
+    <ul>
+      <li><b>Engage: connect the work to what each person cares about.</b> People put in real effort when the work links to something they want, such as growth, impact, stability, or curiosity. Ask what they want before explaining what we need. Plan accordingly even if their desire cannot be fulfilled at the current moment and revisit it regularly with them so they know they are not forgotten.</li>
+      <li><b>Enable: remove what stands in the way.</b> Give people the information, tools, access, and time to do the work well. Many &ldquo;motivation problems&rdquo; are really enabling problems. A leader is a servant and snowplow of the team.</li>
+      <li><b>Empower: set the boundaries and a safety net, then hand over real decisions.</b> Define the boundaries and build a safety net first, so people can fail safely and come away with a lesson learned, not a penalty. Inside that space, let them decide, even if they will not do it exactly the way we would. This builds their confidence and courage, and trust grows when we stay out of the way after handing over.</li>
+      <li><b>Recognize: make the contribution visible.</b> Recognition with a solid framework is the layer that makes everything else feel fair. This certainly needs to involve HR and a layer above. Make it specific and timely, and public when the person is comfortable with it. People who feel recognized engage more deeply, and that restarts the cycle. Skip it, and the flywheel slows down even when the other three are done well.</li>
+      <li><b>Trust is the axle, and engage builds it.</b> Enable and empower often fail for the same reason. Without confidence, trust, and a safety net, people do not dare to speak up, or do not know they should, so the obstacles stay hidden. And the leader does not dare to let go, so the team waits behind the leader instead of stepping forward. Changing the order runs into the same wall. Engage, by observing and listening, is what builds that foundation, so it is where I put most of my weight.</li>
+      <li><b>Operate differently, but make it feel the same.</b> Some people want growth, some want stability, some want visibility or autonomy. We should treat each person differently on the first three steps, but keep recognition consistent, so nobody feels the credit was split unevenly. A mentor of mine liked to joke that most fights come from an unfair split of the spoils. There is truth in it.</li>
+      <li><b>Bad money drives out good.</b> The flywheel can also turn backward. When credit goes to the wrong people, the ones who earned it stop pushing or leave, and those who stay learn that credit does not follow contribution. My mentor warned me about this, and I have seen it myself: it is one of the main reasons a team slows down.</li>
+      <li><b>Start small, and keep it turning.</b> Begin with a few real conversations, a few obstacles removed, and one real decision handed over. Momentum builds from there.</li>
+      <li><b>Poke it to see whether it turns on its own.</b> To check whether the flywheel is really turning, give it a small push off center, such as an extra request. A turning team absorbs it, thinks it through, comes back with a detailed plan, and someone volunteers to own it. That is the signal to step back and focus on strategy.</li>
+      <li><b>Take action when things go off track.</b> Things can change and not go in the direction planned, even when every effort was made. Communicate in a safe environment, and take the necessary actions under company policy, aligned with HR. Sometimes the problem is not the person: the environment may not offer what they need, and we cannot provide it in the short term. Be honest about that, and treat the person with respect through the process.</li>
+    </ul>
+    <p class="disc">General principles, not HR advice. Involve HR early, follow company policy and local employment rules, and discuss specifics with HR.</p>
+    <p class="note"><span class="lab">Note:</span> Seen as resources, the four steps are attention, access, authority, and credit. It is the same question as in the opening of these notes: what is each person putting in, what risk are they taking, and what do they get back? This is a lens, not a recipe. Teams and people differ, so adjust to the situation.</p>
+  </article>
+
+  <!-- Article 4 -->
+  <article id="a4">
+    <div class="art-head"><span class="no">NOTE 04</span><span class="group">Working with AI</span>
+      <h2>Building an AI/ML workflow into existing new-material development</h2></div>
+    <p class="thesis"><span class="lab">Thesis</span>AI/ML models are more than slogans: they help researchers accelerate and think outside the box. However, building a trusted model takes time and effort. It is not a plug-and-play tool (the same is true of design of experiments, DoE). The organization needs to run it like a project, with a core team, to demonstrate its value and earn trust.</p>
+    <figure class="fig"><svg viewBox="0 8 640 344" role="img" aria-labelledby="f4t"><title id="f4t">A core team of an SME and a data scientist runs the workflow as a project: repeatable measurement, clean labeled data, fitting the algorithm, and a trusted model, which loops back to new conditions. Legacy data enters only after cleaning and labeling.</title><defs><marker id="mk4" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="f-acc-fill" d="M0,0 L10,5 L0,10 z"/></marker><marker id="mk4i" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="f-ink-fill" d="M0,0 L10,5 L0,10 z"/></marker><marker id="mk4m" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="f-mut-fill" d="M0,0 L10,5 L0,10 z"/></marker></defs><circle class="f-venn" cx="296" cy="56" r="38"/><circle class="f-venn" cx="344" cy="56" r="38"/><text class="f-lab" x="250" y="60" text-anchor="end">SME</text><text class="f-lab" x="390" y="60" text-anchor="start">DATA SCIENTIST</text><text class="f-sm f-acc-t" x="320" y="60" text-anchor="middle">core</text><text class="f-sm" x="320" y="112" text-anchor="middle">a project, not a plug-in</text><rect class="f-box" x="20" y="160" width="128" height="52"/><text class="f-lab" x="84.0" y="182" text-anchor="middle">REPEATABLE</text><text class="f-lab" x="84.0" y="199" text-anchor="middle">MEASUREMENT</text><path class="f-ink" d="M151,186.0 L180,186.0" marker-end="url(#mk4i)"/><rect class="f-box" x="184" y="160" width="128" height="52"/><text class="f-lab" x="248.0" y="182" text-anchor="middle">CLEAN,</text><text class="f-lab" x="248.0" y="199" text-anchor="middle">LABELED DATA</text><path class="f-ink" d="M315,186.0 L344,186.0" marker-end="url(#mk4i)"/><rect class="f-box" x="348" y="160" width="128" height="52"/><text class="f-lab" x="412.0" y="182" text-anchor="middle">FIT THE</text><text class="f-lab" x="412.0" y="199" text-anchor="middle">ALGORITHM</text><path class="f-ink" d="M479,186.0 L508,186.0" marker-end="url(#mk4i)"/><rect class="f-rootbox" x="512" y="160" width="128" height="52"/><text class="f-lab f-paper-t" x="576.0" y="182" text-anchor="middle">TRUSTED</text><text class="f-lab f-paper-t" x="576.0" y="199" text-anchor="middle">MODEL</text><path class="f-acc" d="M576.0,156 L576.0,136 L84.0,136 L84.0,154" marker-end="url(#mk4)"/><text class="f-sm f-acc-t" x="330.0" y="130" text-anchor="middle">spend the saved runs on new conditions</text><rect class="f-wait" x="184" y="276" width="128" height="40"/><text class="f-lab" x="248.0" y="300" text-anchor="middle">LEGACY DATA</text><path class="f-ink f-dashed" d="M248.0,274 L248.0,218" marker-end="url(#mk4i)"/><text class="f-sm" x="258.0" y="248" text-anchor="start">clean and label first</text><text class="f-sm" x="20" y="236" text-anchor="start">garbage in,</text><text class="f-sm" x="20" y="250" text-anchor="start">garbage out</text><text class="f-sm f-it" x="630" y="340" text-anchor="end">Start from data you can trust.</text></svg><figcaption>The workflow, run as a project</figcaption></figure>
+    <ul>
+      <li><b>Start with the business that is successful already.</b> Building such a workflow needs resources, so there must be a justification to draw any resource to this core team. It is easier when visionary leaders have more control over a product line that is already successful in the organization. More importantly, a successful product line can tolerate a long duration of work.</li>
+      <li><b>Who is on the team?</b> There needs to be a subject matter expert, SME, partnering with a data scientist. Treat the data scientist as an extended thought partner who helps the SME bring the product line into the AI/ML era! The iteration needs substantial human involvement at the beginning, which draws a good amount of time from the original technical team, so it is easier to assign an SME from the very start.</li>
+      <li><b>Data scientists need to learn!</b> Data scientists also need to get familiar with the data and experiments. They don&rsquo;t need to be as expert as the SMEs, but they need to know at least which factors, numbers, or steps are important. It sounds counter-intuitive. But when data scientists don&rsquo;t understand these, they can&rsquo;t see the connections between the outcome and the input, just like putting unclear prompts into an AI chatbot and getting a very lengthy response with a lot of BS!</li>
+      <li><b>Build the repetitive synthesis, measurement and analysis infrastructure first.</b> AI/ML is more powerful when there is a lot of high-quality data, just as with DoE. Do the measurement work first: check how repeatable and consistent the results are, then reduce the uncertainty. Otherwise, garbage in, garbage out! (ML can also help on this, so starting with an ML workflow here makes a good pilot project.) Once the measurement system is proven, why run the same test three times if once is enough? Spend that time on new conditions instead.</li>
+      <li><b>Starting with the legacy database can be a bad idea unless it is cleaned up.</b> We all have historical databases, but we should not use them directly unless they are very clean. If some elements are not recorded well, or the specimens were tested in a different environment that was not specified, this can lead to a misleading model. If we are not sure whether there is a deviation, put categorical labels to distinguish them, as in DoE. It might be easier to start with a new database designed with the repetitive methodology mentioned above from the very beginning.</li>
+      <li><b>There is no one-size-fits-all algorithm.</b> Just as with experiments, we need to figure out which is the best algorithm for that specific product line. This is how data scientists drive the whole workflow: by looking at data correlations and weightings.</li>
+    </ul>
+    <p class="note"><span class="lab">Note:</span> Building such work is not easy with only an SME and a data scientist. Although it is expected to save time, building it takes time. So be patient!</p>
+  </article>
+
+  <!-- Article 5 -->
+  <article id="a5">
+    <div class="art-head"><span class="no">NOTE 05</span><span class="group">Working with AI</span>
+      <h2>Break through the physical barrier quickly in the AI era</h2></div>
+    <p class="thesis"><span class="lab">Thesis</span>Generating simulated data is faster than ever, but delivering the physical product is still challenging. What decides the pace is waiting time, so most speed comes from removing waits rather than working harder.</p>
+    <figure class="fig"><svg viewBox="0 0 640 310" role="img" aria-labelledby="f5t">
+<title id="f5t">Simulated data takes a short time. A physical development cycle of experiments and iterations takes far longer, and much of it is waiting: approval and lead time, waiting on a decision, finding an expert, friction. Removing the waits, with the same amount of work, finishes far earlier.</title>
+<defs><pattern id="hatch5" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="f-hatch" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
+<rect class="f-work" x="150" y="14" width="22" height="12"/><text class="f-sm" x="180" y="24">experiments &amp; iteration</text>
+<rect class="f-wait" x="360" y="14" width="22" height="12"/><text class="f-sm" x="390" y="24">waiting</text>
+<text class="f-lab" x="0" y="68">SIMULATED</text><rect class="f-work" x="150.0" y="52" width="22.0" height="22"/>
+<text class="f-sm" x="182" y="68">faster than ever</text>
+<text class="f-lab" x="0" y="142">PHYSICAL</text><text class="f-sm" x="0" y="158">as usual</text><rect class="f-work" x="150.0" y="126" width="61.6" height="22"/><text class="f-sm f-acc-t" x="180.8" y="119" text-anchor="middle">experiment</text><rect class="f-wait" x="211.6" y="126" width="79.2" height="22"/><text class="f-sm" x="251.2" y="166" text-anchor="middle">approval &amp;<tspan x='251.2' dy='14'>lead time</tspan></text><rect class="f-work" x="290.8" y="126" width="61.6" height="22"/><text class="f-sm f-acc-t" x="321.6" y="119" text-anchor="middle">iterate</text><rect class="f-wait" x="352.4" y="126" width="52.8" height="22"/><text class="f-sm" x="378.8" y="166" text-anchor="middle">waiting on<tspan x='378.8' dy='14'>one decision</tspan></text><rect class="f-work" x="405.2" y="126" width="61.6" height="22"/><text class="f-sm f-acc-t" x="436.0" y="119" text-anchor="middle">iterate</text><rect class="f-wait" x="466.8" y="126" width="44.0" height="22"/><text class="f-sm" x="488.8" y="166" text-anchor="middle">finding<tspan x='488.8' dy='14'>an expert</tspan></text><rect class="f-work" x="510.8" y="126" width="61.6" height="22"/><text class="f-sm f-acc-t" x="541.6" y="119" text-anchor="middle">scale-up</text><rect class="f-wait" x="572.4" y="126" width="26.4" height="22"/><text class="f-sm" x="594.8" y="166" text-anchor="end">friction</text>
+<text class="f-lab f-acc-t" x="0" y="238">PHYSICAL</text><text class="f-sm" x="0" y="254">waits removed</text><rect class="f-work" x="150.0" y="222" width="61.6" height="22"/><rect class="f-wait" x="211.6" y="222" width="13.2" height="22"/><rect class="f-work" x="224.8" y="222" width="61.6" height="22"/><rect class="f-wait" x="286.4" y="222" width="8.8" height="22"/><rect class="f-work" x="295.2" y="222" width="61.6" height="22"/><rect class="f-wait" x="356.8" y="222" width="8.8" height="22"/><rect class="f-work" x="365.6" y="222" width="61.6" height="22"/><rect class="f-wait" x="427.2" y="222" width="4.4" height="22"/>
+<line class="f-dash" x1="431.6" y1="214" x2="431.6" y2="252"/>
+<line class="f-dash" x1="598.8" y1="118" x2="598.8" y2="252"/>
+<path class="f-acc" d="M435.6,233 L594.8,233" marker-start="url(#ah5)" marker-end="url(#ah5)"/>
+<text class="f-lab f-acc-t" x="515.2" y="218" text-anchor="middle">TIME SAVED</text>
+<defs><marker id="ah5" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="f-acc-fill" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="f-sm f-it" x="150" y="298">Same experiments, same iterations. The waits set the pace.</text>
+</svg><figcaption>Where the time actually goes</figcaption></figure>
+    <ul>
+      <li><b>Build the capabilities that overlap most with the rest of the industry.</b> When the process is not yet set, equip the team with the most common tools shared across the field, preferably ones with a wide operating window. Domain knowledge lets us prepare simple, common tools ahead of time, which gives us flexibility if something goes sideways. Project approval and lead time can cost more than the tool itself!</li>
+      <li><b>Product-driven mindset as a PM.</b> This is standard project management: get an MVP to customers as quickly as possible, so lay out the objectives, deliverables, milestones, risks, and the core team and resources up front. Plenty of PM courses cover this already, and agile or hybrid styles are the most common in early-stage development.</li>
+      <li><b>Decide what is worth optimizing and what is only nice to have.</b> There is always something to upgrade, but we need to be clear about what is necessary and what is not in order to deliver. Use data to filter out the noise.</li>
+      <li><b>Transparency and shared vision across the team.</b> The whole team needs to have the same vision knowing where to go, what may fail, who is the owner, so the decisions can be made without waiting for one person&rsquo;s decision. Short daily check-ins can be helpful to align across the action owners during the execution.</li>
+      <li><b>Reduce frictions!</b> Problems will pop up, and our instinct is to add more tools or rules to prevent or mitigate them. However, the more layers we add, the more friction there is. (Less is more!) This is where AI tools can greatly reduce friction in things like data logging, meeting minutes, run records, and more. Choose and design tools that truly serve our team members, who are our internal customers. Don&rsquo;t forget to do internal customer discovery: observe and listen for the common pain points.</li>
+      <li><b>Keep a rapid-response squad when possible.</b> Usually the leader plays this role, but it is also a good idea to have someone else with a general technical skill set as backup. They don&rsquo;t need to be on the core team, but they can get the ball rolling faster than pulling in some experts unexpectedly.</li>
+    </ul>
+    <p class="note"><span class="lab">Note:</span> In the AI era, little has changed in material validations, so moving fast enough through the scale-up is the key differentiation in the physical world.</p>
+  </article>
+
+  <!-- Article 6 -->
+  <article id="a6">
+    <div class="art-head"><span class="no">NOTE 06</span><span class="group">Looking outward</span>
+      <h2>Finding real customers for a new material and technology in the physical production industry</h2></div>
+    <p class="thesis"><span class="lab">Thesis</span>A new material and technology has no established buyers, so the job is to tell real demand from polite interest. A product is only a product when it solves a customer&rsquo;s need, not because it has a new and fancy composition or structures. Let&rsquo;s find the real signal and filter out the noise.</p>
+    <figure class="fig"><svg viewBox="0 30 640 336" role="img" aria-labelledby="f6t"><title id="f6t">Customer signals from weaker to stronger: polite interest, mentioning where it would go, talking price and contract terms, sharing a real spec, being picky about the product, naming the conditions for buying, and connecting us with decision makers.</title><defs><marker id="mk6i" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="f-ink-fill" d="M0,0 L10,5 L0,10 z"/></marker></defs><text class="f-body" x="316" y="81" text-anchor="end">connect us with decision makers</text><rect class="f-work" x="330" y="66" width="290" height="20" fill-opacity="1.00"/><text class="f-body" x="316" y="119" text-anchor="end">name the conditions for buying</text><rect class="f-work" x="330" y="104" width="254" height="20" fill-opacity="0.88"/><text class="f-body" x="316" y="157" text-anchor="end">very picky about the product</text><rect class="f-work" x="330" y="142" width="218" height="20" fill-opacity="0.75"/><text class="f-body" x="316" y="195" text-anchor="end">share a real spec</text><rect class="f-work" x="330" y="180" width="181" height="20" fill-opacity="0.62"/><text class="f-body" x="316" y="233" text-anchor="end">talk price and contract terms</text><rect class="f-work" x="330" y="218" width="145" height="20" fill-opacity="0.50"/><text class="f-body" x="316" y="271" text-anchor="end">mention where it would go</text><rect class="f-work" x="330" y="256" width="109" height="20" fill-opacity="0.38"/><line class="f-acc" x1="20" y1="286" x2="620" y2="286" stroke-dasharray="4 3"/><text class="f-lab f-acc-t" x="620" y="280" text-anchor="end">DEMAND STARTS HERE &#8593;</text><text class="f-body" x="316" y="313" text-anchor="end">polite interest, curiosity</text><rect class="f-wait" x="330" y="298" width="60" height="20"/><text class="f-sm" x="400" y="313" text-anchor="start">genuine, but not yet a need</text><path class="f-ink" d="M10,314 L10,66" marker-end="url(#mk6i)"/><text class="f-lab" x="4" y="48" text-anchor="start">STRONGER</text><text class="f-lab" x="22" y="316" text-anchor="start">WEAKER</text><text class="f-sm f-it" x="330" y="356" text-anchor="start">Compliments are cheap; commitments are not.</text></svg><figcaption>From polite interest to real demand</figcaption></figure>
+    <ul>
+      <li><b>Pick fields where the pain is obvious.</b> Customers in pain are far more willing to sign a partnership or some form of collaboration early on.</li>
+      <li><b>Do the customer discovery even when the &ldquo;product&rdquo; is not ready.</b> Many tech people want to be &ldquo;ready&rdquo; before talking externally. Don&rsquo;t be shy. Talking to people at the early stage can help us determine what directions to work on so this can save resources by keeping us from going the wrong way.</li>
+      <li><b>Discover the whole ecosystem, not just the customers.</b> There is a lot of precious information from the whole ecosystem to tell where the openings are. Especially, the people outside of the direct supply chain like service providers, tool makers, or even financing organizations. They can provide a wider picture of the whole ecosystem and usually are more willing to share information because they want to do business with us!</li>
+      <li><b>Walk down through the supply chain.</b> In some industries, the specs are set and the stories are told by the brand consumer companies who can be several layers downstream (like the customers&rsquo; customer). Market pull is a powerful force that makes our direct customer willing to work with us. So get to know the customers&rsquo; customer early!</li>
+      <li><b>Interest is not demand.</b> Many people are willing to learn about new technology, and that curiosity is genuine, but it is not yet a buying need. Even when someone says they want to test, it is hard to tell from the outside where it sits on their priority list. But every conversation is still a chance to learn more about our customers, and it may grow into a long-term relationship.</li>
+      <li><b>Customers rarely share their pain point at first.</b> Trade secrets are one reason, and even after a confidentiality agreement, people stay careful. Over-commitment is another: showing strong interest too early and then being unable to follow through, for reasons often outside their control, puts them in an awkward spot. So the deeper discussion around their pain points usually shows up after the first engagement meeting plus some materials to review post meeting. Asking about the current solutions is another important piece to understand the product position.</li>
+      <li><b>Pay for independent testing.</b> We need to know what we can honestly claim. It is a chicken-and-egg problem, so start with general tests and go deeper in a field only when evidence shows a real opportunity. There are many ways to do this, some cheap and some expensive.</li>
+      <li><b>Test agreements can work better than paying per sample.</b> Even an atom-to-atom equivalent cannot take the place of an existing product right away, and purchasing decision-makers are rarely the first contact: developers have to learn how to use it first, so sample testing is usually unavoidable. Negotiate an agreement that covers a period of time, not only a single-batch sale, so we can ensure the quality by supplying a series of batches with adjustment.</li>
+    </ul>
+    <p class="sub"><b>True signals.</b> Compliments are cheap; commitments are not. Roughly from weaker to stronger:</p>
+    <ul>
+      <li><b>They mention where it would go.</b> Someone starts saying which product pipeline, family, or application the material could fit, and what it would improve.</li>
+      <li><b>They talk about price and contract terms.</b> Willingness to discuss them shows how serious the interest is.</li>
+      <li><b>They share a real spec.</b> When a team is willing to provide a real spec that shows their true expectations, and the spec ties to their application with a clear path to market, that is a strong signal.</li>
+      <li><b>They are very picky about the product.</b> Serious buyers tend to examine a product closely and push back on the details, because they need to de-risk every step. Don&rsquo;t take it personally; acting professionally builds trust.</li>
+      <li><b>They name the conditions for buying.</b> It is rare in the materials industry, but if a customer says they will buy once the material meets certain specs, that is a very strong signal. It also helps the team define the minimum viable product (MVP). It is still a verbal intention, not a contract, so keep checking.</li>
+      <li><b>They connect us with decision makers.</b> Ask: &ldquo;If we can solve X, Y and Z, are you willing to connect us with the decision makers?&rdquo; A yes means they are putting their own credibility behind it.</li>
+    </ul>
+    <p class="note"><span class="lab">Note:</span> For customers, de-risking is the core concern. Working with a new material also costs them time, resources, and sometimes money. Each customer has a different risk appetite, shaped by their industry and company culture. These are signals, not rules. Industries and companies differ, and a polite &ldquo;not now&rdquo; can still turn into real demand later, so keep listening. The same signals apply to internal material innovation inside a bigger company.</p>
+  </article>
+
+  <!-- Article 7 -->
+  <article id="a7">
+    <div class="art-head"><span class="no">NOTE 07</span><span class="group">Looking outward</span>
+      <h2>Public information is a competitive edge</h2></div>
+    <p class="thesis"><span class="lab">Thesis</span>Public information keeps us up to date on market trends and competitors, and helps us shape a strategy that works. Besides the customer conversations discussed above, another source is public material: academic literature, granted patents and published patent applications, datasheets and promotional flyers, and products on the market.</p>
+    <figure class="fig"><svg viewBox="0 18 640 292" role="img" aria-labelledby="f7t"><title id="f7t">Literature, patents, datasheets, products on the market and conversations feed a map of the space showing crowded, blocked and open areas. Gathering can be redone; a release such as a patent filing or publication is one-way.</title><defs><marker id="mk7i" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path class="f-ink-fill" d="M0,0 L10,5 L0,10 z"/></marker><marker id="mk7" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path class="f-acc-fill" d="M0,0 L10,5 L0,10 z"/></marker></defs><text class="f-body" x="150" y="74" text-anchor="end">literature</text><path class="f-ink f-thin" d="M160,70 C220,70 225,146.0 282,146.0" marker-end="url(#mk7i)"/><text class="f-body" x="150" y="108" text-anchor="end">patents</text><path class="f-ink f-thin" d="M160,104 C220,104 225,146.0 282,146.0" marker-end="url(#mk7i)"/><text class="f-body" x="150" y="142" text-anchor="end">datasheets</text><path class="f-ink f-thin" d="M160,138 C220,138 225,146.0 282,146.0" marker-end="url(#mk7i)"/><text class="f-body" x="150" y="176" text-anchor="end">products on market</text><path class="f-ink f-thin" d="M160,172 C220,172 225,146.0 282,146.0" marker-end="url(#mk7i)"/><text class="f-body" x="150" y="210" text-anchor="end">conversations</text><path class="f-ink f-thin" d="M160,206 C220,206 225,146.0 282,146.0" marker-end="url(#mk7i)"/><text class="f-lab" x="20" y="34" text-anchor="start">GATHER</text><text class="f-sm" x="20" y="50" text-anchor="start">can be redone</text><rect class="f-work" x="292" y="94" width="32" height="32" fill-opacity="0.55"/><rect class="f-work" x="328" y="94" width="32" height="32" fill-opacity="0.55"/><rect class="f-wait" x="364" y="94" width="32" height="32"/><rect class="f-work" x="292" y="130" width="32" height="32" fill-opacity="0.55"/><rect class="f-wait" x="328" y="130" width="32" height="32"/><rect class="f-cell" x="364" y="130" width="32" height="32"/><rect class="f-wait" x="292" y="166" width="32" height="32"/><rect class="f-cell" x="328" y="166" width="32" height="32"/><rect class="f-cell" x="364" y="166" width="32" height="32"/><text class="f-lab f-acc-t" x="380.0" y="187.0" text-anchor="middle">?</text><text class="f-lab" x="344.0" y="80" text-anchor="middle">THE MAP</text><text class="f-sm" x="344.0" y="218" text-anchor="middle">how made &#8594; / where applied &#8595;</text><rect class="f-work" x="250" y="237" width="10" height="10" fill-opacity="0.55"/><text class="f-sm" x="264" y="246" text-anchor="start">crowded</text><rect class="f-wait" x="330" y="237" width="10" height="10"/><text class="f-sm" x="344" y="246" text-anchor="start">blocked</text><rect class="f-cell" x="402" y="237" width="10" height="10"/><text class="f-sm" x="416" y="246" text-anchor="start">open</text><text class="f-sm f-acc-t" x="344.0" y="266" text-anchor="middle">? = empty: ask why</text><path class="f-acc f-thick" d="M424,146.0 L564,146.0" marker-end="url(#mk7)"/><line class="f-gate" x1="494" y1="116.0" x2="494" y2="138.0"/><line class="f-gate" x1="494" y1="154.0" x2="494" y2="176.0"/><text class="f-lab f-acc-t" x="630" y="34" text-anchor="end">RELEASE</text><text class="f-sm" x="630" y="50" text-anchor="end">cannot be taken back</text><text class="f-sm" x="499" y="198.0" text-anchor="middle">patent filing</text><text class="f-sm" x="499" y="212.0" text-anchor="middle">publication</text><text class="f-sm f-it" x="630" y="300" text-anchor="end">Gather freely. Release deliberately.</text></svg><figcaption>Information flows both ways</figcaption></figure>
+    <ul>
+      <li><b>Start with the decision, and go backwards.</b> Know which decision the information is meant to support before collecting anything. It may be building competitive landscapes, doing a freedom-to-operate (FTO), or searching for prior art to challenge a patent. It keeps the search short and the answer usable.</li>
+      <li><b>Map the sources, and read what is missing.</b> Literature, patents, datasheets, promotional material, products on the market, and conversations with customers and the wider ecosystem each show a different part of the picture. Also notice what is absent: an empty area may be an unnoticed opportunity or a dead end that someone has tried and failed, so ask why nobody is there.</li>
+      <li><b>Break the space into dimensions, then map it.</b> For example, how something is made, how it is formulated, and where it is applied. Then map where activity overlaps, so the blocked and open areas are visible at a glance. No single source is complete. Compare public information with what we hear in conversations. Where the two disagree is often worth chasing. Finally turn this into a SWOT analysis for decision-makers who will not read the patents.</li>
+      <li><b>The edge comes from speed and accuracy.</b> Everyone can read the same public information. The advantage goes to whoever reads it earlier, connects it better, and acts on it. Design some AI tools to run weekly search to keep up the speed and frequency, but it can miss or invent, so verify what matters.</li>
+      <li><b>Stay legitimate, and decide with counsel.</b> Use only information obtained legitimately, and respect the terms attached to it. For each relevant patent, weigh the risk and decide with counsel experienced in our field, and choose deliberately.</li>
+      <li><b>Check freedom to operate (FTO) early.</b> Any product heading to market needs an FTO analysis, whether the technology is new or established, so the earlier it is done, the better: none of the work matters if we cannot operate. A broad patent can cover a material itself, or a wider category can block the application.</li>
+      <li><b>Conversely, a patent is not the only form of IP.</b> Decide what to protect with a patent and what to keep as a trade secret. A patent filing makes its contents public for others to read, so what goes into it is itself a strategic choice. Discuss it with experienced IP counsel.</li>
+      <li><b>Disclosure of hard-to-police information to ensure FTO.</b> Another way to shape the public record is to publish on purpose work that would be costly to patent and hard to police, for example in a conference talk or a journal article. That can keep the space open for us, but it is tricky: what we publish can also limit what we can protect later. Discuss it with IP counsel who sees the whole IP strategy.</li>
+    </ul>
+    <p class="disc">General information, not legal advice. IP strategy depends on the facts and the jurisdiction, so discuss specifics with qualified counsel.</p>
+    <p class="note"><span class="lab">Note:</span> Information is a constant two-way flow: gathering and releasing. Gathering is necessary and can be redone if needed, but a release cannot be taken back, so think through the whole strategy before any &ldquo;release&rdquo; such as filing IP or submitting to a journal.</p>
+  </article>
+
+  <footer>
+    <p>These are general principles from personal experience, not a record of any one company or project, and not legal or HR advice.</p>
+    <p><a class="to-top" href="#top">Back to top</a> &nbsp;&middot;&nbsp; <a class="to-top" href="index.html">Home</a> &nbsp;&middot;&nbsp; <a class="to-top" href="blog.html">Blog</a></p>
+  </footer>
+</main>
+</div>
+
+<script>
+/* Fill these in to show a contact line in the footer. Leave a value empty to hide it. */
+var SITE = { name: "Jimmy Chiu", tagline: "", email: "hsinchun.jimmy.chiu@gmail.com", linkedin: "https://www.linkedin.com/in/hsin-chun-c-a4138545/" };
+
+(function(){
+  try{
+    if(SITE.name){ document.querySelectorAll('[data-site="name"]').forEach(function(e){ e.textContent = SITE.name; }); }
+    if(SITE.tagline){ document.querySelector('[data-site="tagline"]').textContent = SITE.tagline; }
+    var lines = [];
+    if(SITE.email){ lines.push(SITE.email); }
+    if(SITE.linkedin){ lines.push('<a href="' + SITE.linkedin + '" rel="noopener">LinkedIn</a>'); }
+    if(lines.length){
+      document.getElementById('contact-lines').innerHTML = lines.join(' &middot; ');
+      document.getElementById('contact').hidden = false;
+    }
+  }catch(e){}
+
+  /* Highlight the current note in the side index. */
+  try{
+    var links = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+    var arts = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+    function update(){
+      var cur = 0;
+      arts.forEach(function(el,i){ if(el && el.getBoundingClientRect().top < window.innerHeight * 0.35){ cur = i; } });
+      links.forEach(function(a,i){ if(i === cur && window.scrollY > 300){ a.setAttribute('aria-current','true'); } else { a.removeAttribute('aria-current'); } });
+    }
+    window.addEventListener('scroll', update, {passive:true});
+    update();
+  }catch(e){}
+})();
+</script>
+<script data-goatcounter="https://chiux125.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

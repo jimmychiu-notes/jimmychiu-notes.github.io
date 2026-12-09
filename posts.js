@@ -1,0 +1,38 @@
+/* The list of posts. The tag is only a label. To add a post: copy why-would-i-help-you.html, then add one entry at the TOP of this list. */
+window.POSTS = [
+  {
+    title: "Don&rsquo;t Take Your Hardest Workers for Granted",
+    date: "2026-12-08",
+    tag: "Father",
+    summary: "My son said he was tired. My first answer was wrong, and the question I asked the next day taught me something about the people on my team who always take on more.",
+    url: "dont-take-hardest-workers-for-granted.html"
+  },
+  {
+    title: "Why would I help you?",
+    date: "2026-12-03",
+    tag: "Army",
+    summary: "My first leadership lesson came from a fellow platoon leader who refused to help me, and it started with watching before asking.",
+    url: "why-would-i-help-you.html"
+  },
+  {
+    title: "Working Notes: seven notes on resources, information and getting work to move",
+    date: "2026-11-30",
+    tag: "Notes",
+    summary: "Written from experience in material development, for anyone building something with other people. Includes the team flywheel.",
+    url: "notes.html"
+  }
+];
+
+window.renderPosts = function (el, opts) {
+  opts = opts || {};
+  var posts = window.POSTS.slice();
+  if (opts.tag && opts.tag !== "All") { posts = posts.filter(function (p) { return p.tag === opts.tag; }); }
+  if (opts.limit) { posts = posts.slice(0, opts.limit); }
+  if (!posts.length) { el.innerHTML = '<li class="empty">Nothing here yet.</li>'; return; }
+  el.innerHTML = posts.map(function (p) {
+    var d = new Date(p.date + "T12:00:00");
+    var ds = d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+    return '<li><a class="card" href="' + p.url + '"><p class="meta"><b>' + p.tag + '</b> &middot; ' + ds + '</p>' +
+      '<h3>' + p.title + '</h3><p>' + p.summary + '</p></a></li>';
+  }).join("");
+};
