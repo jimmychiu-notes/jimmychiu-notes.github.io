@@ -1,6 +1,13 @@
 /* The list of posts. The tag is only a label. To add a post: copy why-would-i-help-you.html, then add one entry at the TOP of this list. */
 window.POSTS = [
   {
+    title: "The Interview Question I Couldn&rsquo;t Answer",
+    date: "2026-12-10",
+    tag: "Manager",
+    summary: "I could not answer one question in my manager interview. What I learned about turning scattered contributions into something others can see.",
+    url: "the-interview-question-i-couldnt-answer.html"
+  },
+  {
     title: "Don&rsquo;t Take Your Hardest Workers for Granted",
     date: "2026-12-08",
     tag: "Father",
