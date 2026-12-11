@@ -1,6 +1,13 @@
 /* The list of posts. The tag is only a label. To add a post: copy why-would-i-help-you.html, then add one entry at the TOP of this list. */
 window.POSTS = [
   {
+    title: "Do You Want Me to Step In, or Try It Yourself?",
+    date: "2026-12-15",
+    tag: "Manager",
+    summary: "I was about to solve a problem myself. What I did instead, and the two layers of safety net that helped someone on my team jump in.",
+    url: "step-in-or-try-it-yourself.html"
+  },
+  {
     title: "The Interview Question I Couldn&rsquo;t Answer",
     date: "2026-12-10",
     tag: "Manager",
