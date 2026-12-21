@@ -1,6 +1,13 @@
 /* The list of posts. The tag is only a label. To add a post: copy why-would-i-help-you.html, then add one entry at the TOP of this list. */
 window.POSTS = [
   {
+    title: "The Kid in the Middle",
+    date: "2026-12-22",
+    tag: "Father",
+    summary: "I grew up as the quiet middle kid, watching from the side. Years later, a tense family dinner showed me what that habit is for, and what it means for anyone stepping into the middle as a manager.",
+    url: "the-kid-in-the-middle.html"
+  },
+  {
     title: "Following Where Resources Flow",
     date: "2026-12-17",
     tag: "Manager",
