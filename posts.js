@@ -2,7 +2,7 @@
 window.POSTS = [
   {
     title: "Do You Accept &ldquo;We&rsquo;ve Always Done It This Way&rdquo;?",
-    date: "2026-12-29",
+    date: "2026-12-24",
     tag: "Manager",
     summary: "My books were always a step behind, and the answer was that this site had always worked this way. What happened when I kept asking.",
     url: "weve-always-done-it-this-way.html"
