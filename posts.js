@@ -1,6 +1,13 @@
 /* The list of posts. The tag is only a label. To add a post: copy why-would-i-help-you.html, then add one entry at the TOP of this list. */
 window.POSTS = [
   {
+    title: "Do You Accept &ldquo;We&rsquo;ve Always Done It This Way&rdquo;?",
+    date: "2026-12-29",
+    tag: "Manager",
+    summary: "My books were always a step behind, and the answer was that this site had always worked this way. What happened when I kept asking.",
+    url: "weve-always-done-it-this-way.html"
+  },
+  {
     title: "The Kid in the Middle",
     date: "2026-12-22",
     tag: "Father",
