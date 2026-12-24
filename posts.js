@@ -1,6 +1,20 @@
 /* The list of posts. The tag is only a label. To add a post: copy why-would-i-help-you.html, then add one entry at the TOP of this list. */
 window.POSTS = [
   {
+    title: "I Want You to Succeed, No Matter Which Side You Are On",
+    date: "2026-12-31",
+    tag: "Manager",
+    summary: "The conversations that went further were the ones where I could help the person in front of me. How my first question changed, and why the same habit works with my team and my kids.",
+    url: "i-want-you-to-succeed.html"
+  },
+  {
+    title: "I Got the Equipment, but I Decided to Put It Outside My Lab",
+    date: "2026-12-29",
+    tag: "Manager",
+    summary: "My team got new equipment and had no space for it. How I looked for a win for three teams, and what happened when nobody was left to keep an eye on it.",
+    url: "i-had-nowhere-to-put-it.html"
+  },
+  {
     title: "Do You Accept &ldquo;We&rsquo;ve Always Done It This Way&rdquo;?",
     date: "2026-12-24",
     tag: "Manager",
