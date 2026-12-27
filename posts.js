@@ -1,6 +1,13 @@
 /* The list of posts. The tag is only a label. To add a post: copy why-would-i-help-you.html, then add one entry at the TOP of this list. */
 window.POSTS = [
   {
+    title: "Hiring Was Never a Gut Feeling. It Was Understanding.",
+    date: "2027-01-05",
+    tag: "Manager",
+    summary: "Someone who works in recruiting asked me about my hiring strategy, and I could not answer. What I found when I took my gut feeling apart, and what it still could not measure.",
+    url: "hiring-was-never-a-gut-feeling.html"
+  },
+  {
     title: "I Want You to Succeed, No Matter Which Side You Are On",
     date: "2026-12-31",
     tag: "Manager",
