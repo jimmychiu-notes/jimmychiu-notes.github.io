@@ -1,6 +1,13 @@
 /* The list of posts. The tag is only a label. To add a post: copy why-would-i-help-you.html, then add one entry at the TOP of this list. */
 window.POSTS = [
   {
+    title: "I Used to Pretend I Understood",
+    date: "2027-01-07",
+    tag: "Manager",
+    summary: "When I first became a manager, I sometimes pretended to understand things I didn&rsquo;t. The considerate-sounding reason I gave myself, and what it was really hiding.",
+    url: "i-used-to-pretend-i-understood.html"
+  },
+  {
     title: "Hiring Was Never a Gut Feeling. It Was Understanding.",
     date: "2027-01-05",
     tag: "Manager",
